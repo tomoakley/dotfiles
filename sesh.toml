@@ -1,1 +1,2 @@
-blacklist = ["claude"]
+blacklist = ["claude", "-popup$"]
+
