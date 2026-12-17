@@ -1,0 +1,5 @@
+#!/bin/bash
+
+set -e
+
+sesh --config <(cat ~/.config/sesh/sesh.toml ~/code/tmux-totallymoney-scripts/sesh.toml) connect "$1"

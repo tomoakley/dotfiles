@@ -1,6 +1,20 @@
 -- Define hotkeys only when Chrome is focused
 local chromeAppName = "Google Chrome"
 
+local function isAlfredOrSpotlightActive()
+    -- Check if either app has visible windows
+    --[[ for _, appName in ipairs({"Alfred", "Spotlight"}) do
+        local app = hs.application.find(appName)
+        if app and app:isRunning() then
+            local windows = app:allWindows()
+            if #windows > 0 then
+                return true, appName
+            end
+        end
+    end ]]
+    return false
+end
+
 local function getIsTextFieldFocused()
   local app = hs.application.frontmostApplication()
   local axApplication = hs.axuielement.applicationElement(app)
@@ -34,7 +48,7 @@ end
 chromeKeyHandler = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(event)
   local app = hs.application.frontmostApplication()
   --print ('DEBUG: focused app name: ' .. app:name())
-  if not app or app:name() ~= chromeAppName then
+  if isAlfredOrSpotlightActive() or not app or app:name() ~= chromeAppName then
     return false -- Don't block the event
   end
 
@@ -87,7 +101,6 @@ chromeKeyHandler = hs.eventtap.new({hs.eventtap.event.types.keyDown}, function(e
 
   if flags:containExactly({}) then
       if keyCode == hs.keycodes.map.j then
-
         hs.eventtap.scrollWheel({0, -10}, {}, "line") -- scroll down
         return true
       elseif keyCode == hs.keycodes.map.k then

@@ -21,6 +21,7 @@
     ~/.config/sketchybar: sketchybar
     ~/.config/svim: svim
     ~/.config/sesh/sesh.toml: sesh.toml
+    ~/.config/workmux: workmux
 
 - create:
     - ~/downloads
