@@ -10,20 +10,6 @@ o = operator.methodcaller
 s = 'setHost'
 i = interceptor
 
-def githubToAlacritty (url: QUrl) -> bool:
-    home_dir = os.path.expanduser("~")
-    p = subprocess.Popen(
-        [
-            f"{home_dir}/.qutebrowser/octo-nvim.sh",
-            str(url)
-        ],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE)
-    p.wait()
-    out,err = p.communicate()
-    print(out)
-    return True
-
 def createUrl(url: QUrl, newUrl, i) -> bool:
     url.setHost(newUrl)
     p = url.path().strip('/')
@@ -93,9 +79,7 @@ redirMap = {
     "tumblr.com" : o(s, 'splashblr.fly.dev'),
 }
 
-appMap = {
-    r"[https]?github\.com\/[a-zA-Z0-9].+\/pull[s]?[\/[\d]*]?$": githubToAlacritty,
-}
+appMap = {}
 
 def appRegexMap(url):
     for pattern, method in appMap.items():

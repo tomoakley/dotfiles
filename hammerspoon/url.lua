@@ -152,7 +152,7 @@ end
 local function openInOctoNvim(url)
   if string.match(url, "^https?://?github%.com/[%w%._%-]+/[%w%._%-]+/pulls?/?(%d*)$") ~= nil then
     local task = hs.task.new(
-      "/Users/tomoakley/.qutebrowser/octo-nvim.sh",
+      "/Users/tomoakley/.local/bin/gh-to-octo.sh",
       function ()
       end,
       {url}
